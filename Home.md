@@ -61,7 +61,7 @@ sh run_snakemake.sh dry-run
 
 2. Execute pipeline
 ```
-sh run_snakemake.sh dry-run
+sh run_snakemake.sh run
 ```
 
 3. Unlock directory (partial run)
