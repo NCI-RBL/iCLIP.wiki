@@ -70,22 +70,25 @@ sh run_snakemake.sh unlock
 ```
 ## Expected Outputs
 The following directories are created under the output_directory:
-   - log: slurm output files
-   - 01_renamed: demultiplexed files, renamed to match sampleid
-   - 02_adaptor: sampleid files with adaptors removed
-   - 03_unzip: unzipped sampleid files, with adaptors removed
-   - 04_split: unzipped sampleid files, split into smaller files to increase processing speed
-   - 05_sam: split sam files, aligned to reference
-   - 06_reads: header, unique and multi-mapped text files
-   - 07_bam_unique: unsorted, sorted, and indexed bam files generated from unique split sam files
-   - 07_bam_mm: unsorted, sorted, and indexed bam files generated from multi-mapped split sam files
-   - 08_bam_merged_splits: merged sorted, indexed splits of unique and multi-mapped bam files
-   - 09_bam_merged: merged sorted, indexe unique and multi-mapped bam files
-   - 10_dedup_bam: unsorted, sorted, and indexed deduplicated merged bam file
-   - 11_dedup_split: unsorted, sorted, and indexed split deduplicated into unique and multi-mapped files
-   - 12_bed: unique and multi-mapped bed files
-   - 13_peaks: txt and SAF peak files  
-   - 14_gff: GTF and GFF3 peak files
+   - log: slurm output files, copies of config and manifest files
+   - qc: multiqc report for all samples
+   - multiplexid
+  >  - 00_qc: fastqc reports for each sample
+  >  - 01_renamed: demultiplexed files, renamed to match sampleid
+  >  - 02_adaptor: sampleid files with adaptors removed
+  >  - 03_unzip: unzipped sampleid files, with adaptors removed
+  >  - 04_split: unzipped sampleid files, split into smaller files to increase processing speed
+  >  - 05_sam: split sam files, aligned to reference
+  >  - 06_reads: header, unique and multi-mapped text files
+  >  - 07_bam_unique: unsorted, sorted, and indexed bam files generated from unique split sam files
+  >  - 07_bam_mm: unsorted, sorted, and indexed bam files generated from multi-mapped split sam files
+  >  - 08_bam_merged_splits: merged sorted, indexed splits of unique and multi-mapped bam files
+  >  - 09_bam_merged: merged sorted, indexe unique and multi-mapped bam files
+  >  - 10_dedup_bam: unsorted, sorted, and indexed deduplicated merged bam file
+  >  - 11_dedup_split: unsorted, sorted, and indexed split deduplicated into unique and multi-mapped files
+  >  - 12_bed: unique and multi-mapped bed files
+  >  - 13_peaks: txt and SAF peak files  
+  >  - 14_gff: GTF and GFF3 peak files
 
 ## Troubleshooting
 * Check your email for an email stating that the pipeline failed
