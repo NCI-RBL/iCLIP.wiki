@@ -25,7 +25,7 @@ There are three config requirements for this pipeline, that must be found in the
    - **multiplex_manifest**: path to multiplex manifest (see specific details below; example: '/path/to/multiplex_manifest.tsv'
    - **fastq_dir**: path to gzipped multiplexed fastq files; example: '/path/to/raw/fastq/files'
    - **container_dir**: path to docker containers, and other programs; example '/path/to/container/'
-   - **split_params**: integer value indicating the number of sequences to split fastq file; recommend 3000 for small test files and 2000000 for study files
+   - **split_value**: integer value indicating the number of sequences to split fastq file; recommend 3000 for small test files and 2000000 for study files; will default to 1000000 if value not given
    - **novoalign_reference**: selection of reference database ['hg38', 'mm10']; example: 'mm10'
    - **splice_aware**: whether to run splice_aware part of the pipeline ['y', 'n']; example: 'y'
    - **splice_bp_length**: length of splice index to use [50, 75, 150]; example: 75
@@ -34,8 +34,8 @@ There are three config requirements for this pipeline, that must be found in the
    - organism:
      - std: '/path/to/index/'
      - spliceaware:
-       -valuebp1: '/path/to/index1/'
-       -valuebp2: '/path/to/index2/'
+       - valuebp1: '/path/to/index1/'
+       - valuebp2: '/path/to/index2/'
 
 There are two manifest requirements for this pipeline, with paths identified in the snakemake_config.yaml file (#2) above. These files are:
 1. multiplex_manifest.tsv - this manifest will include information to map fastq files to their multiple sample ID 
