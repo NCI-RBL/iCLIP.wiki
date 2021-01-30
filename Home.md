@@ -25,11 +25,15 @@ There are three config requirements for this pipeline, that must be found in the
    - **multiplex_manifest**: path to multiplex manifest (see specific details below; example: '/path/to/multiplex_manifest.tsv'
    - **fastq_dir**: path to gzipped multiplexed fastq files; example: '/path/to/raw/fastq/files'
    - **container_dir**: path to docker containers, and other programs; example '/path/to/container/'
+   - **mismatch_allowance**: number of nt mismatches allowed in barcodes; options [1,2]
    - **split_value**: integer value indicating the number of sequences to split fastq file; recommend 3000 for small test files and 2000000 for study files; will default to 1000000 if value not given
-   - **novoalign_reference**: selection of reference database ['hg38', 'mm10']; example: 'mm10'
-   - **splice_aware**: whether to run splice_aware part of the pipeline ['y', 'n']; example: 'y'
-   - **splice_bp_length**: length of splice index to use [50, 75, 150]; example: 75
-   - **minimum_count**: integer value, of the minimum number of matches to count as a peak; example: 2
+   - **novoalign_reference**: selection of reference database ['hg38', 'mm10']
+   - **splice_aware**: whether to run splice_aware part of the pipeline ['y', 'n']
+   - **splice_bp_length**: length of splice index to use [50, 75, 150]
+   - **minimum_count**: integer value, of the minimum number of matches to count as a peak [1,2,3]
+   - **nt_merge**: minimum distance of nucleotides to merge peaks [10,20,30,40,50,60]
+   - **peak_id**: report peaks for unique peaks only or unique and fractional mm ["unique","all"]
+   - **DE_method**: choose DE method ["manorm","none"]
 3. index_config.yaml - this file will contain directory paths for index files that should follow the structure:
    - organism:
      - std: '/path/to/index/'
@@ -85,35 +89,38 @@ sh run_snakemake.sh local
 ```
 sh run_snakemake.sh unlock
 ```
+
 ## Expected Outputs
 The following directories are created under the output_directory:
    - log: slurm output files, copies of config and manifest files
-   - qc: multiqc report for all samples
+   - qc: MultiQC report, QC Troubleshooting report for all samples
+   - 01_remove_adaptor: zipped, fastq files with adaptors removed
+   - 02_unzip: unzipped fastq files, with adaptors removed
+   - 03_split: unzipped fastq files, split into smaller files to increase processing speed
+   - if splice_aware:
+     > - 04_sam_splice: intermediate split sam files, aligned to reference
+     > - 04_sam_genomic: converted transcriptome coordinates to genomic coordinates sam files, zipped
+   - 04_sam: split sam files, aligned to reference
+   - 05_reads: header, unique and multi-mapped text files
+   - 06_bam_unique: unsorted, sorted, and indexed bam files generated from unique split sam files
+   - 06_bam_mm: unsorted, sorted, and indexed bam files generated from multi-mapped split sam files
+   - 07_bam_merged_splits: merged sorted, indexed splits of unique and multi-mapped bam files
+   - 08_bam_merged: merged sorted, indexed unique and multi-mapped bam files
+   - 09_dedup_bam: sorted and indexed deduplicated merged bam file; logs and headers
+   - 10_dedup_split: unsorted and indexed split deduplicated into unique files
+   - 11_bed: unique bed files
+   - 12_SAF: unique peak SAF annotation files  
+   - 13_counts: feature counts for all and unique reads 
    - multiplexid
-  >  - 00_qc: fastqc reports for each sample
+  >  - 00_qc_pre: fastqc reports for each sample (summarized in /qc/multiqc_report.html)
+  >  - 00_qc_post: barcode statistics for each sample (summarized in /qc/qc_report.html)
   >  - 01_renamed: demultiplexed files, renamed to match sampleid
-  >  - 02_adaptor: sampleid files with adaptors removed
-  >  - 03_unzip: unzipped sampleid files, with adaptors removed
-  >  - 04_split: unzipped sampleid files, split into smaller files to increase processing speed
-  >  - 05_sam_splice: [splice_aware only] intermediate split sam files, aligned to reference
-  >  - 05_sam_genomic: [splice_aware only] converted transcriptome coordinates to genomic coordinates sam files, zipped
-  >  - 05_sam: split sam files, aligned to reference
-  >  - 06_reads: header, unique and multi-mapped text files
-  >  - 07_bam_unique: unsorted, sorted, and indexed bam files generated from unique split sam files
-  >  - 07_bam_mm: unsorted, sorted, and indexed bam files generated from multi-mapped split sam files
-  >  - 08_bam_merged_splits: merged sorted, indexed splits of unique and multi-mapped bam files
-  >  - 09_bam_merged: merged sorted, indexe unique and multi-mapped bam files
-  >  - 10_dedup_bam: unsorted, sorted, and indexed deduplicated merged bam file
-  >  - 11_dedup_split: unsorted, sorted, and indexed split deduplicated into unique and multi-mapped files
-  >  - 12_bed: unique and multi-mapped bed files
-  >  - 13_peak: merged peak txt files
-  >  - 13_peak_anno: peak SAF annotation files  
-  >  - 14_peak_count: unique, all, fraction, primary, and fraction/primary peak call txt files
-  >  - 15_gff: GTF and GFF3 peak files
+  
 
 ## Troubleshooting
-* Check your email for an email stating that the pipeline failed
+* Check your email for an email regarding pipeline failure
 * Review the logs to determine what rule failed (logs are named by Snakemake rule)
+* Review /qc/qc_report.html to determine if poor performance was related to barcode mismatching or alignment
 ```
 cd /path/to/output/dir/log
 ```
