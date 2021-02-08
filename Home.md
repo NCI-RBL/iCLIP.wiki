@@ -25,6 +25,7 @@ There are three config requirements for this pipeline, that must be found in the
    - **multiplex_manifest**: path to multiplex manifest (see specific details below; example: '/path/to/multiplex_manifest.tsv'
    - **fastq_dir**: path to gzipped multiplexed fastq files; example: '/path/to/raw/fastq/files'
    - **container_dir**: path to docker containers, and other programs; example '/path/to/container/'
+   - **multiplex_flag**: #flag whether samples are multiplexed ["Y","N"]
    - **mismatch_allowance**: number of nt mismatches allowed in barcodes; options [1,2]
    - **split_value**: integer value indicating the number of sequences to split fastq file; recommend 3000 for small test files and 2000000 for study files; will default to 1000000 if value not given
    - **novoalign_reference**: selection of reference database ['hg38', 'mm10']
