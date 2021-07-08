@@ -93,30 +93,45 @@ sh run_snakemake.sh unlock
 
 ## Expected Outputs
 The following directories are created under the output_directory:
-   - log: slurm output files, copies of config and manifest files
-   - qc: MultiQC report, QC Troubleshooting report for all samples
    - 01_remove_adaptor: zipped, fastq files with adaptors removed
    - 02_unzip: unzipped fastq files, with adaptors removed
    - 03_split: unzipped fastq files, split into smaller files to increase processing speed
-   - if splice_aware:
-     > - 04_sam_splice: intermediate split sam files, aligned to reference
-     > - 04_sam_genomic: converted transcriptome coordinates to genomic coordinates sam files, zipped
-   - 04_sam: split sam files, aligned to reference
+   - 04_sam:
+     > - 01_alignment: intermediate split sam files, aligned to reference
+     > - if splice_aware: 02_cleanup: 
+     > - if splice_aware: 03_genomic: converted transcriptome coordinates to genomic coordinates sam files, zipped
+     > - 04_unmapped
    - 05_reads: header, unique and multi-mapped text files
    - 06_bam_unique: unsorted, sorted, and indexed bam files generated from unique split sam files
    - 06_bam_mm: unsorted, sorted, and indexed bam files generated from multi-mapped split sam files
    - 07_bam_merged_splits: merged sorted, indexed splits of unique and multi-mapped bam files
    - 08_bam_merged: merged sorted, indexed unique and multi-mapped bam files
-   - 09_dedup_bam: sorted and indexed deduplicated merged bam file; logs and headers
-   - 10_dedup_split: unsorted and indexed split deduplicated into unique files
-   - 11_bed: unique bed files
-   - 12_SAF: unique peak SAF annotation files  
-   - 13_counts: feature counts for all and unique reads 
-   - multiplexid
-  >  - 00_qc_pre: fastqc reports for each sample (summarized in /qc/multiqc_report.html)
-  >  - 00_qc_post: barcode statistics for each sample (summarized in /qc/qc_report.html)
-  >  - 01_renamed: demultiplexed files, renamed to match sampleid
-  
+   - 09_dedup: sorted and indexed deduplicated merged bam file; logs and headers
+   - 10_bed: unique bed files
+   - 11_SAF: unique peak SAF annotation files  
+   - 12_counts: feature counts for all and unique reads
+   - 13_annotation: 
+     > - 01_project
+     > - 02_peaks
+     > - [sample].html
+     > - [sample].txt
+   - 14_MAnorm:
+     > - input:
+   - [multiplexid]
+     >  - 00_qc_pre: fastqc reports for each sample (summarized in /qc/multiqc_report.html)
+     >  - 00_qc_post: barcode statistics for each sample (summarized in /qc/qc_report.html)
+     >  - 01_renamed: demultiplexed files, renamed to match sampleid
+   - qc:
+     >  - 00_qc_post
+     >  - 00_qc_screen_species
+     >  - multiqc_data
+     >  - qc_report.html
+     >  - 00_qc_screen_rrna
+     >  - manifest_clean.txt
+     >  - multiqc_report.html
+     >  - split_params.tsv
+   - log: slurm output files, copies of config and manifest files
+   - workflow: saved Snakefile(s) used in run(s)
 
 ## Troubleshooting
 * Check your email for an email regarding pipeline failure
