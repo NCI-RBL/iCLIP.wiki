@@ -49,7 +49,6 @@ Choose a test from the options below
 ### Copy the snakemake file
 Move into the location where you have stored your instance of the pipeline and copy the appropriate config file based on your test selection above.
 ```
-cd /path/to/iCLIP/
 cp /data/CCBR_Pipeliner/iCLIP/test/configs/snakemake_config_1.yaml config/snakemake_config.yaml
 ```
 
