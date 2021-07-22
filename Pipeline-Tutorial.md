@@ -10,6 +10,13 @@ git clone https://github.com/RBL-NCI/iCLIP.git
 # Change your working directory to the iCLIP repo
 cd iCLIP/
 ```
+
+(optional) 
+To pull the current version of activeDev for testing:
+```
+git checkout remotes/origin/activeDev
+```
+
 2. Load Snakemake to your environment.
 ```bash
 # Recommend running snakemake>=5.19
