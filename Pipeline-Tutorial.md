@@ -47,7 +47,7 @@ Choose a test from the options below
    > one sample, hg38: snakemake_config_8.yaml
 
 ### Copy the snakemake file
-Move into the location where you have stored your instance of the pipeline and copy the appropriate config file based on your test selection above.
+Move into the location where you have stored your instance of the pipeline and copy the appropriate config file based on your test selection above. For example, to run test 1:
 ```
 cp /data/CCBR_Pipeliner/iCLIP/test/configs/snakemake_config_1.yaml config/snakemake_config.yaml
 ```
@@ -55,6 +55,9 @@ cp /data/CCBR_Pipeliner/iCLIP/test/configs/snakemake_config_1.yaml config/snakem
 ### Edit the config file at the following locations:
 1. source_dir: change this to the location where your iCLIP instance is stored
 2. out_dir: change this to a location where you have read/write access to store the output
+```
+vim config/snakemake_config.yaml
+```
 
 ## Run the pipeline
 1. Complete a dry-run to troubleshoot any initial issues:
