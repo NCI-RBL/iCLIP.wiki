@@ -27,41 +27,19 @@ Configs and manifests have already been prepared for you. Simply select the type
 
 ### Select a test
 Choose a test from the options below
-##############################################################################
-## Small tests
-## (multiplex_flag="Y", splice_aware="Y", DE_method="none")
-##############################################################################
-### one sample, mm10
-snakemake_config_1.yaml 
+1. Small tests (multiplex_flag="Y", splice_aware="Y", DE_method="none")
+> one sample, mm10: snakemake_config_1.yaml 
+> two samples, mm10: snakemake_config_2.yaml 
+> one sample, hg38: snakemake_config_3.yaml 
 
-### two samples, mm10
-snakemake_config_2.yaml 
+2. Small tests (multiplex_flag="N", splice_aware="N", DE_method="none")
+> one sample, mm10: snakemake_config_4.yaml 
+> two samples, mm10: snakemake_config_5.yaml 
 
-### one sample, hg38 (uses test_4)
-snakemake_config_3.yaml 
-
-##############################################################################
-## Small tests
-## (multiplex_flag="N", splice_aware="N", DE_method="none")
-##############################################################################
-### one sample, mm10 (uses test_7)
-snakemake_config_4.yaml 
-
-### two samples, mm10 (uses test_7, test_8)
-snakemake_config_5.yaml 
-
-##############################################################################
-## Full tests
-## (multiplex_flag="Y", splice_aware="Y", DE_method="MANORM")
-##############################################################################
-### one sample, mm10 (uses test_5)
-snakemake_config_6.yaml
-
-### one sample, hg38 (uses test_6)
-snakemake_config_7.yaml
-
-### one sample, hg38 (uses test_9)
-snakemake_config_8.yaml
+3. Full tests (multiplex_flag="Y", splice_aware="Y", DE_method="MANORM")
+> one sample, mm10: snakemake_config_6.yaml
+> one sample, hg38: snakemake_config_7.yaml
+> one sample, hg38: snakemake_config_8.yaml
 
 ### Copy the snakemake file
 Move into the location where you have stored your instance of the pipeline and copy the appropriate config file based on your test selection above.
