@@ -1,106 +1,140 @@
 Welcome to the iCLIP wiki!
 
-## Getting Started 
-You'll need to prepare your local filesystem by cloning the github repository for iCLIP and loading Snakemake.
-1. Clone the github repository to your local filesystem.
+## Getting Started
+The iCLIP github repository is stored locally, and will be used for project deployment. Multiple projects can be deployed from this one point simultaneously, without concern.
+1. Change working directory to the iCLIP repository
 ```
-# Clone Repository from Github
-git clone https://github.com/RBL-NCI/iCLIP.git
-
-# Change your working directory to the iCLIP repo
-cd iCLIP/
+cd /data/RBL_NCI/Pipelines/iCLIP/[version number]
 ```
 2. Load Snakemake to your environment.
 ```bash
 # Recommend running snakemake>=5.19
 module load snakemake
 ```
-## Preparing Configs and Manifests
-There are three config requirements for this pipeline, that must be found in the /path/to/iCLIP/config directory. These files are:
+## Snakemake Options
+The Snakemake workflow has a multiple options:
+Usage: /home/sevillas2/git/iCLIP/run_snakemake.sh -p pipeline
+	-p options: initialize, checks, dry-run, cluster, local, unlock, git, DAG, report
+Usage:  -o output_dir
+	-o path to output directory
+
+Example initiation:
+```
+#Initialize Pipeline
+sh run_snakemake.sh -p initialize -o /path/to/output/dir
+
+#Check manifests
+sh run_snakemake.sh -p check -o /path/to/output/dir
+
+#Dry-Run
+sh run_snakemake.sh -p dry -o /path/to/output/dir
+
+#Execute pipeline on the cluster
+sh run_snakemake.sh -p cluster -o /path/to/output/dir
+
+#Execute pipeline locally
+sh run_snakemake.sh -p local -o /path/to/output/dir
+
+#Unlock directory (after failed partial run)
+sh run_snakemake.sh -p unlock -o /path/to/output/dir
+
+#GIT Action
+sh run_snakemake.sh -p git -o /path/to/output/dir
+
+#Create report
+sh run_snakemake.sh -p report -o /path/to/output/dir
+
+#Create DAG of pipeline
+sh run_snakemake.sh -p DAG -o /path/to/output/dir
+```
+
+Explanation of pre-processing steps:
+- initialize (required): This must be performed before any Snakemake run (dry, local, cluster) can be performed. This will copy the necessary config, manifest and Snakefiles needed to run the pipeline to the provided output directory.
+- checks (optional): This is an optional step, to be performed before any Snakemake run (dry, local, cluster). This will check for errors in the snakemake_config files, as well as your input manifests. If there are errors they will be printed to the command line OR printed in a text file to your output dir.
+- dry-run (optional): This is an optional step, to be performed before any Snakemake run (local, cluster). This will check for errors within the pipeline, and ensure that you have read/write access to the files needed to run the full pipeline.
+
+Explanation of processing steps:
+- local - This will run the pipeline on a local node. NOTE: This should only be performed on an interactive node.
+- cluster - This will submit a master job to the cluster, and subsequent sub-jobs as needed to complete the workflow. An email will be sent when the pipeline begins, if there are any errors, and when it completes.
+
+Explanation of other steps:
+- unlock - This will unlock the pipeline if an error caused it to stop in the middle of a run.
+- git - This is only utilized for GITHUB Actions testing.
+- DAG - This will produce a DAG of the workflow and dependencies, saved to the /output/dir/log directory
+- report - This will produce a report generated from the snakemake statistics produced by your pipeline, saved to the /output/dir/log directory.
+
+ 
+## Preparing Configs
+There are three config requirements for this pipeline, found in the /output/dir/config directory, after initialization. These files are:
 1. cluster_config.yml - this file will contain the config default settings for analysis. This file does not require edits, unless processing requirements dictate it.
 2. snakemake_config.yaml - this file will contain directory paths and user parameters for analysis;
-   - **source_dir**: path to snakemake file, within the cloned iCLIP repository; example: '/path/to/iCLIP/' 
-   - **out_dir**: path to created output directory, where output will be stored; example: '/path/to/output/'
-   - **sample_manifest**: path to multiplex manifest (see specific details below(; example:'/path/to/sample_manifest.tsv'
-   - **multiplex_manifest**: path to multiplex manifest (see specific details below); example: '/path/to/multiplex_manifest.tsv'
-   - **contrast_manifest**: path to contrast manifest (see specific details below); example: '/path/to/contrast_manifest.tsv'
-   - **fastq_dir**: path to gzipped multiplexed fastq files; example: '/path/to/raw/fastq/files'
-   - **container_dir**: path to docker containers, and other programs; example '/path/to/container/'
-   - **multiplex_flag**: #flag whether samples are multiplexed ["Y","N"]
-   - **mismatch_allowance**: number of nt mismatches allowed in barcodes; options [1,2]
-   - **split_value**: integer value indicating the number of sequences to split fastq file; recommend 3000 for small test files and 2000000 for study files; will default to 1000000 if value not given
-   - **novoalign_reference**: selection of reference database ['hg38', 'mm10']
-   - **splice_aware**: whether to run splice_aware part of the pipeline ['y', 'n']
+   - **sourceDir**: path to repo; this does not need to be changed if running local version; example: '/data/RBL_NCI/Pipelines/iCLIP/v2.0' 
+   - **outputDir**: path to created output directory, where output will be stored; example: '/path/to/output/'
+   - **sampleManifest**: path to multiplex manifest (see specific details below(; example:'/path/to/sample_manifest.tsv'
+   - **multiplexManifest**: path to multiplex manifest (see specific details below); example: '/path/to/multiplex_manifest.tsv'
+   - **contrastManifest**: path to contrast manifest (see specific details below); example: '/path/to/contrast_manifest.tsv'
+   - **fastqDir**: path to gzipped multiplexed fastq files; example: '/path/to/raw/fastq/files'
+   - **reference**: selection of reference database ['hg38', 'mm10']
+   - **filterlength**: minimum read length to include in analysis [any int >20]
+   - **spliceaware**: whether to run splice_aware part of the pipeline ['y', 'n']
+   - **includerRNA**: whether to include refseq rRNA's in annotations ["Y", "N"]
    - **splice_bp_length**: length of splice index to use [50, 75, 150]
-   - **minimum_count**: integer value, of the minimum number of matches to count as a peak [1,2,3]
-   - **nt_merge**: minimum distance of nucleotides to merge peaks [10,20,30,40,50,60]
-   - **peak_id**: report peaks for unique peaks only or unique and fractional mm ["unique","all"]
-   - **DE_method**: choose DE method ["manorm","none"]
-3. index_config.yaml - this file will contain directory paths for index files that should follow the structure:
+   - **multiplexflag**: whether samples are multiplexed ["Y","N"]
+   - **mismatch**: number of bp mismatches allowed in demultiplexing [1,2,3]
+   - **mincount**: integer value, of the minimum number of matches to count as a peak [1,2,3]
+   - **ntmerge**: minimum distance of nucleotides to merge peaks [10,20,30,40,50,60]
+   - **peakid**: report peaks for unique peaks only or unique and fractional mm ["unique","all"]
+   - **DEmethod**: choose DE method ["manorm","none"]
+   - **splicejunction**: "Y" #include splice junctions in peak calls: "manorm"
+   - **condenseexon**: "Y" #whether to collapse exons
+
+3. index_config.yaml - this file will contain directory paths for index files. This file does not require edits, unless processing requirements dictate it.
    - organism:
      - std: '/path/to/index/'
      - spliceaware:
        - valuebp1: '/path/to/index1/'
        - valuebp2: '/path/to/index2/'
 
-There are two required, and one optional, manifests for this pipeline with paths identified in the snakemake_config.yaml file (#2) above. These files are:
-1. multiplex_manifest.tsv - this manifest will include information to map fastq files to their multiple sample ID 
-   - **file_name**: the full file name of the multiplexed sample, which must be unique; example: 'SIM_iCLIP_S1.fastq'
-   - **multiplex**: the multiplexID associated the fastq file, which must be unique. These names must match the multiplex column of the sample_manifest.tsv file. example: 'SIM_iCLIP_S1'
+## Preparing Manifests
+There are two required, and one optional, manifests for this pipeline. The paths of these files are defined in the snakemake_config.yaml file. Example files are placed in the /output/dir/manifest directory after initialization. You can edit these example files or choose to create your own. These files are:
+
+1. multiplexManifest (required) - this manifest will include information to map fastq files to their multiple sample ID 
+   - **file_name**: the full file name of the multiplexed sample, which must be unique; example: 'test_1.fastq.gz'
+   - **multiplex**: the multiplexID associated the fastq file, which must be unique. These names must match the multiplex column of the sampleManifest. example: 'test_1'
 
    ```
    An example multplex_manifest.tsv file:
 
-   file_name                 multiplex
-   SIM_iCLIP_S1.fastq        SIM_iCLIP_S1
-   SIM_iCLIP_S2.fastq        SIM_iCLIP_S2
+   file_name		multiplex
+   test_1.fastq.gz	test_1
+   test_2.fastq.gz	test_2
    ```
 
-2. samples_manifest.tsv
+2. samplesManifest (required)
    - **multiplex**: the multiplexID associated with the fasta file, and will not be unique. These names must match the multiplex column of the multiplex_manifest.tsv file. example: 'SIM_iCLIP_S1'
    - **sample**: the final sample name; this column must be unique. example: 'Ro_Clip'
    - **barcode**: the barcode to identify multiplexed sample; this must be unique per each multiplex sample name but can repeat between multiplexid's. example: 'NNNTGGCNN'
    - **adaptor**: the adaptor sequence, to be removed from sample; this may or may not be unique. example: 'AGATCGGAAGAGCGGTTCAG'
    - **group**: groupings for samples, may or may not be unique values. example: 'CNTRL'
+   
    ```
-   An example sample.tsv file:
+   An example sampleManifest file with multiplexing of one sample. Notice that the multiplexID test_1 is repeated, as Ro_Clip and Control_Clip are both found in the same fastq file, whereas test_2 is not multiplexed:
 
-   multiplex       sample           group       barcode     adaptor
-   SIM_iCLIP_S1    Ro_Clip          CLIP        NNNTGGCNN   AGATCGGAAGAGCGGTTCAG
-   SIM_iCLIP_S1    Control_Clip     CNTRL       NNNCGGANN   AGATCGGAAGAGCGGTTCAG
-   SIM_iCLIP_S2    Ro_Clip2         CLIP        NNNTGGCNN   AGATCGGAAGAGCGGTTCAG
-   SIM_iCLIP_S2    Control_Clip2    CNTRL       NNNCGGANN   AGATCGGAAGAGCGGTTCAG
+   multiplex	sample		group		barcode		adaptor
+   test_1	Ro_Clip		CLIP		NNNTGGCNN	AGATCGGAAGAGCGGTTCAG
+   test_1	Control_Clip	CNTRL		NNNCGGANN	AGATCGGAAGAGCGGTTCAG
+   test_2	Ro_Clip2	CLIP		NNNCGTANN	AGATCGGAAGAGCGGTTCAG
    ```
-2. contrast_manifest.tsv
-   - **contrast_1**: the sample name, identified in the samples_manifest [sample] column, of the sample to compare. example: 'Ro_Clip'
-   - **contrast_2**: the sample name, identified in the samples_manifest [sample] column, of the background to remove. example: 'Control_Clip'
+
+3. contrastManifest (Optional - required with DE_Method of MANORM)
+   - **contrast_1**: the sample name, identified in the samplesManifest [sample] column, of the sample to compare. example: 'Ro_Clip'
+   - **contrast_2**: the sample name, identified in the samplesManifest [sample] column, of the background to remove. example: 'Control_Clip'
    ```
-   An example contrast.tsv file:
+   An example contrastManifest file:
 
    contrast_1,contrast_2
    Ro_Clip,Control_Clip
    ```
-
-## Running Pipeline
-1. Dry-Run
-```
-sh run_snakemake.sh dry-run
-```
-
-2. Execute pipeline on the cluster
-```
-sh run_snakemake.sh cluster
-```
-
-3. Execute pipeline locally
-```
-sh run_snakemake.sh local
-```
-
-4. Unlock directory (after failed partial run)
-```
-sh run_snakemake.sh unlock
-```
 
 ## Expected Outputs
 The following directories are created under the output_directory:
