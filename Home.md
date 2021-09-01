@@ -63,7 +63,6 @@ Explanation of other steps:
 - DAG - This will produce a DAG of the workflow and dependencies, saved to the /output/dir/log directory
 - report - This will produce a report generated from the snakemake statistics produced by your pipeline, saved to the /output/dir/log directory.
 
- 
 ## Preparing Configs
 There are three config requirements for this pipeline, found in the /output/dir/config directory, after initialization. These files are:
 1. cluster_config.yml - this file will contain the config default settings for analysis. This file does not require edits, unless processing requirements dictate it.
@@ -87,7 +86,6 @@ There are three config requirements for this pipeline, found in the /output/dir/
    - **DEmethod**: choose DE method ["manorm","none"]
    - **splicejunction**: "Y" #include splice junctions in peak calls: "manorm"
    - **condenseexon**: "Y" #whether to collapse exons
-
 3. index_config.yaml - this file will contain directory paths for index files. This file does not require edits, unless processing requirements dictate it.
    - organism:
      - std: '/path/to/index/'
@@ -97,11 +95,9 @@ There are three config requirements for this pipeline, found in the /output/dir/
 
 ## Preparing Manifests
 There are two required, and one optional, manifests for this pipeline. The paths of these files are defined in the snakemake_config.yaml file. Example files are placed in the /output/dir/manifest directory after initialization. You can edit these example files or choose to create your own. These files are:
-
 1. multiplexManifest (required) - this manifest will include information to map fastq files to their multiple sample ID 
    - **file_name**: the full file name of the multiplexed sample, which must be unique; example: 'test_1.fastq.gz'
    - **multiplex**: the multiplexID associated the fastq file, which must be unique. These names must match the multiplex column of the sampleManifest. example: 'test_1'
-
    ```
    An example multplex_manifest.tsv file:
 
@@ -138,7 +134,39 @@ There are two required, and one optional, manifests for this pipeline. The paths
 
 ## Expected Outputs
 The following directories are created under the output_directory:
-   - 01_remove_adaptor: zipped, fastq files with adaptors removed
+   - 01_preprocess: this directory includes intermediate files to be deleted upon pipeline completion
+02_bam','01_unmapped','{sp}.{al}.complete.bam'),
+02_bam','02_merged','{sp}.{al}.merged.si.bam'),
+02_bam','03_dedup','{sp}.dedup.si.bam'),
+ bed_all = join(out_dir,'03_peaks','01_bed','{sp}_all.bed'),
+        bed_unique = join(out_dir,'03_peaks','01_bed','{sp}_unique.bed'),
+        saf_all = join(out_dir,'03_peaks','02_SAF','{sp}_all.SAF'),
+        saf_unique = join(out_dir,'03_peaks','02_SAF','{sp}_unique.SAF')
+
+        all_unique = join(out_dir,'03_peaks','03_allreadpeaks','{sp}_uniqueCounts.txt'),
+        all_mm = join(out_dir,'03_peaks','03_allreadpeaks','{sp}_allFracMMCounts.txt'),
+        unique_unique = join(out_dir,'03_peaks','03_uniquereadpeaks','{sp}_uniqueCounts.txt'),
+        unique_mm = join(out_dir,'03_peaks','03_uniquereadpeaks','{sp}_allFracMMCounts.txt')
+
+anno = join(out_dir,'04_annotation', '01_project','annotations.txt'),
+        nc_anno = join(out_dir,'04_annotation', '01_project','ncRNA_annotations.txt'),
+        ref_gencode = join(out_dir,'04_annotation', '01_project','ref_gencode.txt'),
+
+o1 = join(out_dir,'04_annotation', '02_peaks','{sp}_annotable.bed'),
+            o2 = join(out_dir,'04_annotation', '02_peaks','{sp}_peakannotation_complete.txt'),
+            m1 = temp(join(out_dir,'05_manorm', '01_input','{sp}_PeaksforMAnrom.bed')),
+            o1 = join(out_dir,'04_annotation', '02_peaks','{sp}_annotable.bed'),
+            o2 = join(out_dir,'04_annotation', '02_peaks','{sp}_peakannotation_complete.txt'),
+    output:
+        o1 = join(out_dir,'04_annotation', '{sp}_annotation_final_report.html'),
+        o2 = join(out_dir,'04_annotation', '{sp}_annotation_final_table.txt'),
+join(out_dir,'05_manorm','02_analysis', '{group_id}_{strand}','{group_id}_all_MAvalues.xls')
+join(out_dir,'05_manorm','03_report','{group_id}_manorm_report.html')
+join(out_dir,'qc/multiqc_report.html')
+join(out_dir,'qc','qc_report.html')
+
+02_merged
+remove_adaptor: zipped, fastq files with adaptors removed
    - 02_unzip: unzipped fastq files, with adaptors removed
    - 03_split: unzipped fastq files, split into smaller files to increase processing speed
    - 04_sam:
