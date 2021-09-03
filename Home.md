@@ -135,84 +135,68 @@ There are two required, and one optional, manifests for this pipeline. The paths
 ## Expected Outputs
 The following directories are created under the output_directory:
    - 01_preprocess: this directory includes intermediate files to be deleted upon pipeline completion
-02_bam','01_unmapped','{sp}.{al}.complete.bam'),
-02_bam','02_merged','{sp}.{al}.merged.si.bam'),
-02_bam','03_dedup','{sp}.dedup.si.bam'),
- bed_all = join(out_dir,'03_peaks','01_bed','{sp}_all.bed'),
-        bed_unique = join(out_dir,'03_peaks','01_bed','{sp}_unique.bed'),
-        saf_all = join(out_dir,'03_peaks','02_SAF','{sp}_all.SAF'),
-        saf_unique = join(out_dir,'03_peaks','02_SAF','{sp}_unique.SAF')
-
-        all_unique = join(out_dir,'03_peaks','03_allreadpeaks','{sp}_uniqueCounts.txt'),
-        all_mm = join(out_dir,'03_peaks','03_allreadpeaks','{sp}_allFracMMCounts.txt'),
-        unique_unique = join(out_dir,'03_peaks','03_uniquereadpeaks','{sp}_uniqueCounts.txt'),
-        unique_mm = join(out_dir,'03_peaks','03_uniquereadpeaks','{sp}_allFracMMCounts.txt')
-
-anno = join(out_dir,'04_annotation', '01_project','annotations.txt'),
-        nc_anno = join(out_dir,'04_annotation', '01_project','ncRNA_annotations.txt'),
-        ref_gencode = join(out_dir,'04_annotation', '01_project','ref_gencode.txt'),
-
-o1 = join(out_dir,'04_annotation', '02_peaks','{sp}_annotable.bed'),
-            o2 = join(out_dir,'04_annotation', '02_peaks','{sp}_peakannotation_complete.txt'),
-            m1 = temp(join(out_dir,'05_manorm', '01_input','{sp}_PeaksforMAnrom.bed')),
-            o1 = join(out_dir,'04_annotation', '02_peaks','{sp}_annotable.bed'),
-            o2 = join(out_dir,'04_annotation', '02_peaks','{sp}_peakannotation_complete.txt'),
-    output:
-        o1 = join(out_dir,'04_annotation', '{sp}_annotation_final_report.html'),
-        o2 = join(out_dir,'04_annotation', '{sp}_annotation_final_table.txt'),
-join(out_dir,'05_manorm','02_analysis', '{group_id}_{strand}','{group_id}_all_MAvalues.xls')
-join(out_dir,'05_manorm','03_report','{group_id}_manorm_report.html')
-join(out_dir,'qc/multiqc_report.html')
-join(out_dir,'qc','qc_report.html')
-
-02_merged
-remove_adaptor: zipped, fastq files with adaptors removed
-   - 02_unzip: unzipped fastq files, with adaptors removed
-   - 03_split: unzipped fastq files, split into smaller files to increase processing speed
-   - 04_sam:
-     > - 01_alignment: intermediate split sam files, aligned to reference
-     > - if splice_aware: 02_cleanup: 
-     > - if splice_aware: 03_genomic: converted transcriptome coordinates to genomic coordinates sam files, zipped
-     > - 04_unmapped
-   - 05_reads: header, unique and multi-mapped text files
-   - 06_bam_unique: unsorted, sorted, and indexed bam files generated from unique split sam files
-   - 06_bam_mm: unsorted, sorted, and indexed bam files generated from multi-mapped split sam files
-   - 07_bam_merged_splits: merged sorted, indexed splits of unique and multi-mapped bam files
-   - 08_bam_merged: merged sorted, indexed unique and multi-mapped bam files
-   - 09_dedup: sorted and indexed deduplicated merged bam file; logs and headers
-   - 10_bed: unique bed files
-   - 11_SAF: unique peak SAF annotation files  
-   - 12_counts: feature counts for all and unique reads
-   - 13_annotation: 
-     > - 01_project
-     > - 02_peaks
-     > - [sample].html
-     > - [sample].txt
-   - 14_MAnorm:
-     > - input:
-   - [multiplexid]
-     >  - 00_qc_pre: fastqc reports for each sample (summarized in /qc/multiqc_report.html)
-     >  - 00_qc_post: barcode statistics for each sample (summarized in /qc/qc_report.html)
-     >  - 01_renamed: demultiplexed files, renamed to match sampleid
-   - qc:
-     >  - 00_qc_post
-     >  - 00_qc_screen_species
-     >  - multiqc_data
-     >  - qc_report.html
-     >  - 00_qc_screen_rrna
-     >  - manifest_clean.txt
-     >  - multiqc_report.html
-     >  - split_params.tsv
-   - log: slurm output files, copies of config and manifest files
-   - workflow: saved Snakefile(s) used in run(s)
+   - 02_bam: this directory includes the bam files for the pipeline, sorted by:
+      - 01_unmapped: unmapped reads
+      - 02_merged: unique and multi-mapped reads, sorted and indexed
+      - 03_dedup: 02_merged file deduplicated
+   - 03_peaks: this directory includes the bed and SAF files for the pipeline, sorted by:
+      - 01_bed: bed files sorted by all reads or unique reads
+      - 02_SAF: SAF files sorted by all reads or unique reads
+      - 03_allreadpeaks: peaks for all reads split by unique and MM peaks
+      - 03_alluniquereads: peaks for unique reads split by unique or MM peaks
+   - 04_annotation: this directory includes the annotation files at a project and sample level, sorted by:
+      - 01_project: includes project level annotation information
+      - 02_peaks: includes annotation bed files, complete annotated peak text files
+      - final annotation report (HTML) and table (TXT)
+   - 05_manorm: this directory is only produced when MANORM is selected from DE_METHOD
+      - 01_input: this includes bed files for any samples being compared
+      - 02_analysis: this includes excel MANORM files by comparison
+      - 03_report: this includes the final reports (HTML) by comparison
+   - qc: this directory includes the qc reports, sorted by:
+      - multiqc_report: this includes the fastqc results, as well as fastq screen results of each sample before and after filtering
+      - qc_report: this includes barcode and alignment information of each sample before and after filtering
+   - log: this includes the slurm output files of the pipeline sorted by pipeline start time; copies of config and manifest files used in this specific pipeline run; error reporting script
 
 ## Troubleshooting
-* Check your email for an email regarding pipeline failure
-* Review the logs to determine what rule failed (logs are named by Snakemake rule)
-* Review /qc/qc_report.html to determine if poor performance was related to barcode mismatching or alignment
+1. Check your email for an email regarding pipeline failure. You will receive an email from slurm@biowulf.nih.gov with the subject: Slurm Job_id=[#] Name=iCLIP Failed, Run time [time], FAILED, ExitCode 1
+2. Run the error report script
 ```
-cd /path/to/output/dir/log
+cd /[output_dir]/log/[time_of_run]
+sh 00_create_error_report.sh
+cat error.log
 ```
-* Address the error, unlock the directory (Step 4 in Running Pipeline), and re-execute pipeline (Step 2 or 3 in Running Pipeline)
+Review the report for the rules that erred, and the sample information. An example report is listed below:
+```
+The following error(s) were found in rules:
+*********************************************
+Error in rule rule1:
+Error in rule rule2:
+Error in rule rule3:
 
+The following samples are affected by memory and must be deleted:
+*********************************************
+rule1.[sbatchid].sp=[sample_name].err:[E::hts_open_format] Disc quota exceeded
+
+The following samples are affected by missing input files/output dir and should be reviewed:
+*********************************************
+rule2.[sbatchid].sp=[sample_name].err:[E::hts_open_format] Failed to open file "[file_name]" : No such file or directory
+
+The following samples are affected by other error_rules and should be reviewed:
+*********************************************
+rule3.[sbatchid].sp=[sample_name].err:[E::hts_open_format] TIMEOUT
+```
+3. Address the error(s) and restart the run:
+```
+cd /data/RBL_NCI/Pipelines/iCLIP/[version number]
+module load snakemake
+
+#unlock dir
+sh run_snakemake.sh -p unlock -o /path/to/output/dir
+
+#perform dry-run
+sh run_snakemake.sh -p dry -o /path/to/output/dir
+
+#submit to cluster
+sh run_snakemake.sh -p cluster -o /path/to/output/dir
+``` 
 
