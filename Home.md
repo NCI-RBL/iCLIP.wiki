@@ -3,50 +3,53 @@ Welcome to the iCLIP wiki!
 ## Getting Started
 The iCLIP github repository is stored locally, and will be used for project deployment. Multiple projects can be deployed from this one point simultaneously, without concern.
 1. Change working directory to the iCLIP repository
-```
-cd /data/RBL_NCI/Pipelines/iCLIP/[version number]
-```
+> ```
+> cd /data/RBL_NCI/Pipelines/iCLIP/[version number]
+> ```
 2. Load Snakemake to your environment.
-```bash
-# Recommend running snakemake>=5.19
-module load snakemake
-```
+> ```bash
+> # Recommend running snakemake>=5.19
+> module load snakemake
+> ```
+
 ## Snakemake Options
 The Snakemake workflow has a multiple options:
-Usage: /home/sevillas2/git/iCLIP/run_snakemake.sh -p pipeline
-	-p options: initialize, checks, dry-run, cluster, local, unlock, git, DAG, report
-Usage:  -o output_dir
-	-o path to output directory
+> ```bash
+> Usage: /home/sevillas2/git/iCLIP/run_snakemake.sh -p pipeline
+> 	-p options: initialize, checks, dry-run, cluster, local, unlock, git, DAG, report
+> Usage:  -o output_dir
+> 	-o path to output directory
+> ```
 
-Example initiation:
-```
-#Initialize Pipeline
-sh run_snakemake.sh -p initialize -o /path/to/output/dir
-
-#Check manifests
-sh run_snakemake.sh -p check -o /path/to/output/dir
-
-#Dry-Run
-sh run_snakemake.sh -p dry -o /path/to/output/dir
-
-#Execute pipeline on the cluster
-sh run_snakemake.sh -p cluster -o /path/to/output/dir
-
-#Execute pipeline locally
-sh run_snakemake.sh -p local -o /path/to/output/dir
-
-#Unlock directory (after failed partial run)
-sh run_snakemake.sh -p unlock -o /path/to/output/dir
-
-#GIT Action
-sh run_snakemake.sh -p git -o /path/to/output/dir
-
-#Create report
-sh run_snakemake.sh -p report -o /path/to/output/dir
-
-#Create DAG of pipeline
-sh run_snakemake.sh -p DAG -o /path/to/output/dir
-```
+Example commands:
+> ```bash
+> #Initialize Pipeline
+> sh run_snakemake.sh -p initialize -o /path/to/output/dir
+> 
+> #Check manifests
+> sh run_snakemake.sh -p check -o /path/to/output/dir
+> 
+> #Dry-Run
+> sh run_snakemake.sh -p dry -o /path/to/output/dir
+> 
+> #Execute pipeline on the cluster
+> sh run_snakemake.sh -p cluster -o /path/to/output/dir
+> 
+> #Execute pipeline locally
+> sh run_snakemake.sh -p local -o /path/to/output/dir
+> 
+> #Unlock directory (after failed partial run)
+> sh run_snakemake.sh -p unlock -o /path/to/output/dir
+> 
+> #GIT Action
+> sh run_snakemake.sh -p git -o /path/to/output/dir
+> 
+> #Create report
+> sh run_snakemake.sh -p report -o /path/to/output/dir
+> #Create DAG of pipeline
+> 
+> sh run_snakemake.sh -p DAG -o /path/to/output/dir
+> ```
 
 Explanation of pre-processing steps:
 - initialize (required): This must be performed before any Snakemake run (dry, local, cluster) can be performed. This will copy the necessary config, manifest and Snakefiles needed to run the pipeline to the provided output directory.
@@ -158,45 +161,45 @@ The following directories are created under the output_directory:
    - log: this includes the slurm output files of the pipeline sorted by pipeline start time; copies of config and manifest files used in this specific pipeline run; error reporting script
 
 ## Troubleshooting
-1. Check your email for an email regarding pipeline failure. You will receive an email from slurm@biowulf.nih.gov with the subject: Slurm Job_id=[#] Name=iCLIP Failed, Run time [time], FAILED, ExitCode 1
-2. Run the error report script
-```
-cd /[output_dir]/log/[time_of_run]
-sh 00_create_error_report.sh
-cat error.log
-```
-Review the report for the rules that erred, and the sample information. An example report is listed below:
-```
-The following error(s) were found in rules:
-*********************************************
-Error in rule rule1:
-Error in rule rule2:
-Error in rule rule3:
+   1. Check your email for an email regarding pipeline failure. You will receive an email from slurm@biowulf.nih.gov with the subject: Slurm Job_id=[#] Name=iCLIP Failed, Run time [time], FAILED, ExitCode 1
+   2. Run the error report script
+> ```
+> cd /[output_dir]/log/[time_of_run]
+> sh 00_create_error_report.sh
+> cat error.log
+> ```
+   Review the report for the rules that erred, and the sample information. An example report is listed below:
+> ```
+> The following error(s) were found in rules:
+> *********************************************
+> Error in rule rule1:
+> Error in rule rule2:
+> Error in rule rule3:
 
-The following samples are affected by memory and must be deleted:
-*********************************************
-rule1.[sbatchid].sp=[sample_name].err:[E::hts_open_format] Disc quota exceeded
+> The following samples are affected by memory and must be deleted:
+> *********************************************
+> rule1.[sbatchid].sp=[sample_name].err:[E::hts_open_format] Disc quota exceeded
 
-The following samples are affected by missing input files/output dir and should be reviewed:
-*********************************************
-rule2.[sbatchid].sp=[sample_name].err:[E::hts_open_format] Failed to open file "[file_name]" : No such file or directory
+> The following samples are affected by missing input files/output dir and should be reviewed:
+> *********************************************
+> rule2.[sbatchid].sp=[sample_name].err:[E::hts_open_format] Failed to open file "[file_name]" : No such file or directory
 
-The following samples are affected by other error_rules and should be reviewed:
-*********************************************
-rule3.[sbatchid].sp=[sample_name].err:[E::hts_open_format] TIMEOUT
-```
-3. Address the error(s) and restart the run:
-```
-cd /data/RBL_NCI/Pipelines/iCLIP/[version number]
-module load snakemake
+> The following samples are affected by other error_rules and should be reviewed:
+> *********************************************
+> rule3.[sbatchid].sp=[sample_name].err:[E::hts_open_format] TIMEOUT
+> ```
+   3. Address the error(s) and restart the run:
+> ```
+> cd /data/RBL_NCI/Pipelines/iCLIP/[version number]
+> module load snakemake
 
-#unlock dir
-sh run_snakemake.sh -p unlock -o /path/to/output/dir
+> #unlock dir
+> sh run_snakemake.sh -p unlock -o /path/to/output/dir
 
-#perform dry-run
-sh run_snakemake.sh -p dry -o /path/to/output/dir
+> #perform dry-run
+> sh run_snakemake.sh -p dry -o /path/to/output/dir
 
-#submit to cluster
-sh run_snakemake.sh -p cluster -o /path/to/output/dir
-``` 
+> #submit to cluster
+> sh run_snakemake.sh -p cluster -o /path/to/output/dir
+> ``` 
 
