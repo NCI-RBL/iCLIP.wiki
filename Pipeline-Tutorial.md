@@ -4,36 +4,38 @@ Welcome to the iCLIP Pipeline Tutorial!
 Review the information on the [WikiPage](https://github.com/RBL-NCI/iCLIP/wiki) for a complete overview the pipeline. Use the information below to run specific tests.
 
 1. Change working directory to the iCLIP repository
-> ```
+> ```bash
 > cd /data/RBL_NCI/Pipelines/iCLIP/[version number]
 > ```
+
 2. Load Snakemake to your environment.
 > ```bash
 > # Recommend running snakemake>=5.19
 > module load snakemake
 > ```
+
 3. Initialize Pipeline
 > ```bash
 > sh run_snakemake.sh -p initialize -o /path/to/output/dir
-```
+> ```
 
 ## Select a test set
 Determine the type of test you would like to complete, and choose from the list below. 
 
 1. Small tests, multiplex_flag="Y", splice_aware="Y", DE_method="none"
-   > one sample, mm10: snakemake_config_1.yaml
+   > test_1: one sample, mm10
 
-   > one sample, hg38: snakemake_config_2.yaml 
+   > test_2: one sample, hg38
 
 2. Small tests, multiplex_flag="N", splice_aware="N", DE_method="none")
-   > two samples, mm10: snakemake_config_3.yaml 
+   > test_3: two samples, mm10
 
-   > two samples, mm10: snakemake_config_4.yaml 
+   > test_4: two samples, mm10
 
 3. Full tests (multiplex_flag="Y", splice_aware="Y", DE_method="MANORM")
-   > one sample, mm10: snakemake_config_5.yaml
+   > test_5: one sample, mm10
 
-   > one sample, hg38: snakemake_config_6.yaml
+   > test_6: one sample, hg38
 
 Copy the necessary files to your output directory. For example, to run test_1:
 
