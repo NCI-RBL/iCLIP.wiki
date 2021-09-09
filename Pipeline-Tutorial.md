@@ -57,7 +57,7 @@ outputDir: "/path/to/output/dir/"
 ## Run the pipeline
 1. Move to the iCLIP dir
 ```bash
-cd /data/RBL_NCI/Pipelines/iCLIP/v2.0
+cd /data/RBL_NCI/Pipelines/iCLIP/[version number]
 ```
 
 2. Check the manifests to ensure here are no errors.
