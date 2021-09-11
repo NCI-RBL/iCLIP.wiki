@@ -37,8 +37,15 @@ Determine the type of test you would like to complete, and choose from the list 
 
    > test_6: one sample, hg38
 
-Copy the necessary files to your output directory. For example, to run test_1:
+Copy the necessary files to your output directory. 
+```
+Usage: /data/CCBR_Pipeliner/iCLIP/test/run_test.sh -t test_id
+	-t options: test_1, test_2, test_3, test_4, test_5, test_6
+Usage:  -o output_dir
+	-o path to output directory
+```
 
+For example, to run test_1:
 ```bash
 sh /data/CCBR_Pipeliner/iCLIP/test/run_test.sh -t test_1 -o /path/to/output/dir
 ```
