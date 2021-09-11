@@ -15,7 +15,7 @@ The iCLIP github repository is stored locally, and will be used for project depl
 ## Snakemake Options
 The Snakemake workflow has a multiple options:
 > ```bash
-> Usage: /home/sevillas2/git/iCLIP/run_snakemake.sh -p pipeline
+> Usage: /data/RBL_NCI/Pipelines/iCLIP/[version number]/run_snakemake.sh -p pipeline
 > 	-p options: initialize, checks, dry-run, cluster, local, unlock, git, DAG, report
 > Usage:  -o output_dir
 > 	-o path to output directory
