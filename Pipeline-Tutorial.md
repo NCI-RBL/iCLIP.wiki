@@ -38,56 +38,56 @@ Determine the type of test you would like to complete, and choose from the list 
    > test_6: one sample, hg38
 
 Copy the necessary files to your output directory. 
-```
-Usage: /data/CCBR_Pipeliner/iCLIP/test/run_test.sh -t test_id
-	-t options: test_1, test_2, test_3, test_4, test_5, test_6
-Usage:  -o output_dir
-	-o path to output directory
-```
+> ```
+> Usage: /data/CCBR_Pipeliner/iCLIP/test/run_test.sh -t test_id
+> 	-t options: test_1, test_2, test_3, test_4, test_5, test_6
+> Usage:  -o output_dir
+> 	-o path to output directory
+> ```
 
 For example, to run test_1:
-```bash
-sh /data/CCBR_Pipeliner/iCLIP/test/run_test.sh -t test_1 -o /path/to/output/dir
-```
+> ```bash
+> sh /data/CCBR_Pipeliner/iCLIP/test/run_test.sh -t test_1 -o /path/to/output/dir
+> ```
 
 ## Preparing Configs
 Config files have been pre-populated for the majority of variables. 
 1. Open the /path/to/output/dir/config/snakemake_config.yaml
 2. Edit the outputDir to your /path/to/output/dir
-```bash
-#path to output directory
-outputDir: "/path/to/output/dir/"
-```
+> ```bash
+> #path to output directory
+> outputDir: "/path/to/output/dir/"
+> ```
 3. Save your changes
 
 
 ## Run the pipeline
 1. Move to the iCLIP dir
-```bash
-cd /data/RBL_NCI/Pipelines/iCLIP/[version number]
-```
+> ```bash
+> cd /data/RBL_NCI/Pipelines/iCLIP/[version number]
+> ```
 
 2. Check the manifests to ensure here are no errors.
-```bash
-#run command
-sh run_snakemake.sh -p check -o /path/to/output/dir/
-
-#ensure the clean_manifest file was created
-cat /path/to/output/dir/qc/manifest_clean.txt 
-```
+> ```bash
+> #run command
+> sh run_snakemake.sh -p check -o /path/to/output/dir/
+>
+> #ensure the clean_manifest file was created
+> cat /path/to/output/dir/qc/manifest_clean.txt 
+> ```
 
 3. Complete a dry-run to troubleshoot any initial issues
-```
-sh run_snakemake.sh -p dry -o /path/to/output/dir/
-```
+> ```
+> sh run_snakemake.sh -p dry -o /path/to/output/dir/
+> ```
 
 4. Execute pipeline on the cluster OR locally
-```
-sh run_snakemake.sh -p cluster -o /path/to/output/dir/
-```
+> ```
+> sh run_snakemake.sh -p cluster -o /path/to/output/dir/
+> ```
 
 ## Review outputs
-Review the expected outputs on the [WikiPage](https://github.com/RBL-NCI/iCLIP/wiki).
+* Review the expected outputs on the [WikiPage](https://github.com/RBL-NCI/iCLIP/wiki).
 
 ## Troubleshooting
-Review the steps for troubleshooting on the [WikiPage](https://github.com/RBL-NCI/iCLIP/wiki).
+* Review the steps for troubleshooting on the [WikiPage](https://github.com/RBL-NCI/iCLIP/wiki).
