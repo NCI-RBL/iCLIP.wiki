@@ -6,11 +6,6 @@ The iCLIP github repository is stored locally, and will be used for project depl
 > ```
 > cd /data/RBL_NCI/Pipelines/iCLIP/[version number]
 > ```
-2. Load Snakemake to your environment.
-> ```bash
-> # Recommend running snakemake>=5.19
-> module load snakemake
-> ```
 
 ## Snakemake Options
 The Snakemake workflow has a multiple options:
@@ -46,8 +41,8 @@ Example commands:
 > 
 > #Create report
 > sh run_snakemake.sh -p report -o /path/to/output/dir
+>
 > #Create DAG of pipeline
-> 
 > sh run_snakemake.sh -p DAG -o /path/to/output/dir
 > ```
 
