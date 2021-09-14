@@ -8,13 +8,7 @@ Review the information on the [WikiPage](https://github.com/RBL-NCI/iCLIP/wiki) 
 > cd /data/RBL_NCI/Pipelines/iCLIP/[version number]
 > ```
 
-2. Load Snakemake to your environment.
-> ```bash
-> # Recommend running snakemake>=5.19
-> module load snakemake
-> ```
-
-3. Initialize Pipeline
+2. Initialize Pipeline
 > ```bash
 > sh run_snakemake.sh -p initialize -o /path/to/output/dir
 > ```
@@ -83,7 +77,11 @@ Config files have been pre-populated for the majority of variables.
 
 4. Execute pipeline on the cluster OR locally
 > ```
+> #submit to the cluster (recommended)
 > sh run_snakemake.sh -p cluster -o /path/to/output/dir/
+>
+> #run on local interactive node
+> sh run_snakemake.sh -p local -o /path/to/output/dir/
 > ```
 
 ## Review outputs
