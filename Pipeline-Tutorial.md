@@ -16,25 +16,22 @@ Review the information on the [WikiPage](https://github.com/RBL-NCI/iCLIP/wiki) 
 ## Select a test set
 Determine the type of test you would like to complete, and choose from the list below. 
 
-1. Small tests, multiplex_flag="Y", splice_aware="Y", DE_method="none"
+1. Small tests (multiplex_flag="N", splice_aware="N", DE_method="none")
    > test_1: one sample, mm10
 
    > test_2: one sample, hg38
 
-2. Small tests, multiplex_flag="N", splice_aware="N", DE_method="none")
-   > test_3: two samples, mm10
-
-   > test_4: two samples, mm10
+2. Full tests (multiplex_flag="Y", splice_aware="Y", DE_method="none")
+   > test_3: one sample, mm10
 
 3. Full tests (multiplex_flag="Y", splice_aware="Y", DE_method="MANORM")
-   > test_5: one sample, mm10
+   > test_4: one sample, hg38
 
-   > test_6: one sample, hg38
 
 Copy the necessary files to your output directory. 
 > ```
 > Usage: /data/CCBR_Pipeliner/iCLIP/test/run_test.sh -t test_id
-> 	-t options: test_1, test_2, test_3, test_4, test_5, test_6
+> 	-t options: test_1, test_2, test_3, test_4
 > Usage:  -o output_dir
 > 	-o path to output directory
 > ```
