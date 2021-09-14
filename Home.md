@@ -6,6 +6,7 @@ The iCLIP github repository is stored locally, and will be used for project depl
 > ```
 > cd /data/RBL_NCI/Pipelines/iCLIP/[version number]
 > ```
+2. Review the [Tutorial WikiPage](https://github.com/RBL-NCI/iCLIP/wiki/Pipeline-Tutorial) and run a test!
 
 ## Snakemake Options
 The Snakemake workflow has a multiple options:
