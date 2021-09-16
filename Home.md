@@ -104,8 +104,8 @@ There are two required, and one optional, manifests for this pipeline. The paths
    An example multplex_manifest.tsv file:
 
    file_name		multiplex
-   test_1.fastq.gz	test_1
-   test_2.fastq.gz	test_2
+   test_1.fastq.gz		test_1
+   test_2.fastq.gz		test_2
    ```
 
 2. samplesManifest (required)
@@ -119,9 +119,9 @@ There are two required, and one optional, manifests for this pipeline. The paths
    An example sampleManifest file with multiplexing of one sample. Notice that the multiplexID test_1 is repeated, as Ro_Clip and Control_Clip are both found in the same fastq file, whereas test_2 is not multiplexed:
 
    multiplex	sample		group		barcode		adaptor
-   test_1	Ro_Clip		CLIP		NNNTGGCNN	AGATCGGAAGAGCGGTTCAG
-   test_1	Control_Clip	CNTRL		NNNCGGANN	AGATCGGAAGAGCGGTTCAG
-   test_2	Ro_Clip2	CLIP		NNNCGTANN	AGATCGGAAGAGCGGTTCAG
+   test_1		Ro_Clip		CLIP		NNNTGGCNN	AGATCGGAAGAGCGGTTCAG
+   test_1		Control_Clip	CNTRL		NNNCGGANN	AGATCGGAAGAGCGGTTCAG
+   test_2		Ro_Clip2	CLIP		NNNCGTANN	AGATCGGAAGAGCGGTTCAG
    ```
 
 3. contrastManifest (Optional - required with DE_Method of MANORM or DIFFBIND)
