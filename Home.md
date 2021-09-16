@@ -86,7 +86,7 @@ There are three config requirements for this pipeline, found in the /output/dir/
    - **ntmerge**: minimum distance of nucleotides to merge peaks [10,20,30,40,50,60]
    - **peakid**: report peaks for unique peaks only or unique and fractional mm ["unique","all"]
    - **DEmethod**: whether to run differential expression ["diffbind", "manorm", "none"]
-   - **sample_overlap**: 1 #if DEmethod DIFFBIND, minimum number of samples a peak must be found in to be counted [>1]
+   - **sampleoverlap**: 1 #if DEmethod DIFFBIND, minimum number of samples a peak must be found in to be counted [>1]
 
 3. index_config.yaml - this file will contain directory paths for index files. This file does not require edits, unless processing requirements dictate it.
    - organism:
