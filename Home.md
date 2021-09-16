@@ -124,14 +124,24 @@ There are two required, and one optional, manifests for this pipeline. The paths
    test_2	Ro_Clip2	CLIP		NNNCGTANN	AGATCGGAAGAGCGGTTCAG
    ```
 
-3. contrastManifest (Optional - required with DE_Method of MANORM)
-   - **contrast_1**: the sample name, identified in the samplesManifest [sample] column, of the sample to compare. example: 'Ro_Clip'
-   - **contrast_2**: the sample name, identified in the samplesManifest [sample] column, of the background to remove. example: 'Control_Clip'
+3. contrastManifest (Optional - required with DE_Method of MANORM or DIFFBIND)
+   - if MANORM:
+      - **sample**: the sample name, identified in the samplesManifest [sample] column, of the sample to compare. example: 'Ro_Clip'
+      - **background**: the background sample name, identified in the samplesManifest [sample] column, of the background to remove. example: 'Control_Clip'
+   - if DIFFBIND:
+      - **sample**: the sample group, identified in the samplesManifest [group] column, of the sample group to compare. example: 'CLIP' will include samples 'Ro_Clip' and 'Ro_Clip2'
+      - **background**: the background group name, identified in the samplesManifest [group] column, of the background group to remove. example: 'CNTRL' will include sample 'Control_Clip'
+   
+   An example contrastManifest file for MANORM:
    ```
-   An example contrastManifest file:
-
-   contrast_1,contrast_2
+   sample,background
    Ro_Clip,Control_Clip
+   ```
+
+   An example contrastManifest file for DIFFBIND:
+   ```
+   sample,background
+   CLIP,CNTRL
    ```
 
 ## Expected Outputs
@@ -150,9 +160,9 @@ The following directories are created under the output_directory:
       - 01_project: includes project level annotation information
       - 02_peaks: includes annotation bed files, complete annotated peak text files
       - final annotation report (HTML) and table (TXT)
-   - 05_manorm: this directory is only produced when MANORM is selected from DE_METHOD
+   - 05_demethod: this directory is only produced when MANORM or DIFFBIND is selected from DE_METHOD
       - 01_input: this includes bed files for any samples being compared
-      - 02_analysis: this includes excel MANORM files by comparison
+      - 02_analysis: this includes raw DE files (excel MANORM, text DIFFBIND) by comparison
       - 03_report: this includes the final reports (HTML) by comparison
    - qc: this directory includes the qc reports, sorted by:
       - multiqc_report: this includes the fastqc results, as well as fastq screen results of each sample before and after filtering
@@ -191,13 +201,13 @@ The following directories are created under the output_directory:
 > ```
 > cd /data/RBL_NCI/Pipelines/iCLIP/[version number]
 > module load snakemake
-
+> 
 > #unlock dir
 > sh run_snakemake.sh -p unlock -o /path/to/output/dir
-
+> 
 > #perform dry-run
 > sh run_snakemake.sh -p dry -o /path/to/output/dir
-
+> 
 > #submit to cluster
 > sh run_snakemake.sh -p cluster -o /path/to/output/dir
 > ``` 
