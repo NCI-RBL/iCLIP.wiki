@@ -65,6 +65,7 @@ Explanation of other steps:
 ## Preparing Configs
 There are three config requirements for this pipeline, found in the /output/dir/config directory, after initialization. These files are:
 1. cluster_config.yml - this file will contain the config default settings for analysis. This file does not require edits, unless processing requirements dictate it.
+
 2. snakemake_config.yaml - this file will contain directory paths and user parameters for analysis;
    - **sourceDir**: path to repo; this does not need to be changed if running local version; example: '/data/RBL_NCI/Pipelines/iCLIP/v2.0' 
    - **outputDir**: path to created output directory, where output will be stored; example: '/path/to/output/'
@@ -72,19 +73,21 @@ There are three config requirements for this pipeline, found in the /output/dir/
    - **multiplexManifest**: path to multiplex manifest (see specific details below); example: '/path/to/multiplex_manifest.tsv'
    - **contrastManifest**: path to contrast manifest (see specific details below); example: '/path/to/contrast_manifest.tsv'
    - **fastqDir**: path to gzipped multiplexed fastq files; example: '/path/to/raw/fastq/files'
-   - **reference**: selection of reference database ['hg38', 'mm10']
    - **filterlength**: minimum read length to include in analysis [any int >20]
-   - **spliceaware**: whether to run splice_aware part of the pipeline ['y', 'n']
-   - **includerRNA**: whether to include refseq rRNA's in annotations ["Y", "N"]
-   - **splice_bp_length**: length of splice index to use [50, 75, 150]
    - **multiplexflag**: whether samples are multiplexed ["Y","N"]
-   - **mismatch**: number of bp mismatches allowed in demultiplexing [1,2,3]
-   - **mincount**: integer value, of the minimum number of matches to count as a peak [1,2,3]
+   - **mismatch**: if multiplexed, number of bp mismatches allowed in demultiplexing [1,2,3]
+   - **reference**: reference organism['hg38', 'mm10']
+   - **spliceaware**: whether to run include spliceaware feature for alignment ["Y","N"]
+   - **includerRNA**: if spliceaware, whether to include refseq rRNA's in annotations ["Y", "N"]
+   - **spliceBPlength**: if spliceaware, length of splice index to use [50, 75, 150]
+   - **splicejunction**: if spliceaware, whether to include splice junctions in peak calls for DE_METHOD MANORM or DIFFBIND ["Y", "N"]
+   - **condenseexon**: "Y" #if spliceaware, if there are multiple peaks in the same transcript, whether to combine into one feature ["Y", "N"]
+   - **mincount**: minimum number of reads to count as a peak [1,2,3]
    - **ntmerge**: minimum distance of nucleotides to merge peaks [10,20,30,40,50,60]
    - **peakid**: report peaks for unique peaks only or unique and fractional mm ["unique","all"]
-   - **DEmethod**: choose DE method ["manorm","none"]
-   - **splicejunction**: "Y" #include splice junctions in peak calls: "manorm"
-   - **condenseexon**: "Y" #whether to collapse exons
+   - **DEmethod**: whether to run differential expression ["diffbind", "manorm", "none"]
+   - **sample_overlap**: 1 #if DEmethod DIFFBIND, minimum number of samples a peak must be found in to be counted [>1]
+
 3. index_config.yaml - this file will contain directory paths for index files. This file does not require edits, unless processing requirements dictate it.
    - organism:
      - std: '/path/to/index/'
