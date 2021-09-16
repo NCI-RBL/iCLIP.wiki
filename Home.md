@@ -100,9 +100,9 @@ There are two required, and one optional, manifests for this pipeline. The paths
 1. multiplexManifest (required) - this manifest will include information to map fastq files to their multiple sample ID 
    - **file_name**: the full file name of the multiplexed sample, which must be unique; example: 'test_1.fastq.gz'
    - **multiplex**: the multiplexID associated the fastq file, which must be unique. These names must match the multiplex column of the sampleManifest. example: 'test_1'
-   ```
+   
    An example multplex_manifest.tsv file:
-
+   ```
    file_name		multiplex
    test_1.fastq.gz		test_1
    test_2.fastq.gz		test_2
@@ -115,9 +115,8 @@ There are two required, and one optional, manifests for this pipeline. The paths
    - **adaptor**: the adaptor sequence, to be removed from sample; this may or may not be unique. example: 'AGATCGGAAGAGCGGTTCAG'
    - **group**: groupings for samples, may or may not be unique values. example: 'CNTRL'
    
-   ```
    An example sampleManifest file with multiplexing of one sample. Notice that the multiplexID test_1 is repeated, as Ro_Clip and Control_Clip are both found in the same fastq file, whereas test_2 is not multiplexed:
-
+   ```
    multiplex	sample		group		barcode		adaptor
    test_1		Ro_Clip		CLIP		NNNTGGCNN	AGATCGGAAGAGCGGTTCAG
    test_1		Control_Clip	CNTRL		NNNCGGANN	AGATCGGAAGAGCGGTTCAG
