@@ -87,6 +87,10 @@ There are three config requirements for this pipeline, found in the /output/dir/
    - **peakid**: report peaks for unique peaks only or unique and fractional mm ["unique","all"]
    - **DEmethod**: whether to run differential expression ["diffbind", "manorm", "none"]
    - **sampleoverlap**: 1 #if DEmethod DIFFBIND, minimum number of samples a peak must be found in to be counted [>1]
+   - **pval**: 1 #if DEmethod DIFFBIND, minimum number of samples a peak must be found in to be counted [>1]
+   - **fc**: 1 #if DEmethod DIFFBIND, minimum number of samples a peak must be found in to be counted [>1]
+   - **pval**: 0.05 #if DEmethod, pval cutoff for significance
+   - **fc**: 1 #if DEmethod, fold change cut off for significance
 
 3. index_config.yaml - this file will contain directory paths for index files. This file does not require edits, unless processing requirements dictate it.
    - organism:
