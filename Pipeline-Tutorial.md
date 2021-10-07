@@ -16,17 +16,17 @@ Review the information on the [WikiPage](https://github.com/RBL-NCI/iCLIP/wiki) 
 ## Select a test set
 Determine the type of test you would like to complete, and choose from the list below. 
 
-1. Small tests (multiplex_flag="N", splice_aware="N", DE_method="none")
-   > test_1: one sample, mm10
+1. Small test (multiplex_flag="N", splice_aware="N", DE_method="none")
+   > test_1: one sample, hg38
 
-   > test_2: one sample, hg38
+2. Full test (multiplex_flag="Y", splice_aware="Y", DE_method="none")
+   > test_2: one sample, mm10
 
-2. Full tests (multiplex_flag="Y", splice_aware="Y", DE_method="none")
-   > test_3: one sample, mm10
+3. Full test (multiplex_flag="Y", splice_aware="Y", DE_method="MANORM")
+   > test_3: one sample, hg38
 
-3. Full tests (multiplex_flag="Y", splice_aware="Y", DE_method="MANORM")
+4. Full test (multiplex_flag="Y", splice_aware="Y", DE_method="MANORM")
    > test_4: one sample, hg38
-
 
 Copy the necessary files to your output directory. 
 > ```
