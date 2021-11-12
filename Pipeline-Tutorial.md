@@ -64,7 +64,7 @@ Config files have been pre-populated for the majority of variables.
 > sh run_snakemake.sh -p check -o /path/to/output/dir/
 >
 > #ensure the clean_manifest file was created
-> cat /path/to/output/dir/qc/manifest_clean.txt 
+> cat /path/to/output/dir/qc/manifest_check.txt 
 > ```
 
 3. Complete a dry-run to troubleshoot any initial issues
