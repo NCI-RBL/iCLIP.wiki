@@ -28,3 +28,18 @@ For example, to run test_b:
 > ```bash
 > sh /data/CCBR_Pipeliner/iCLIP/test/run_test.sh -t test_b -o /path/to/output/dir
 > ```
+
+## Troubleshooting
+Utilize the error script by running the script in the output folder. 
+> ```bash
+> cd /output/dir/log/timestamp/
+> 
+> sh 00_create_error_report.sh
+> ```
+
+If there are errors, you'll see a message to review the log.
+> ```bash
+> cd /output/dir/log/timestamp/
+> 
+> cat error_log.txt
+> ```
