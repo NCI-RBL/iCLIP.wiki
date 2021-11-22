@@ -66,6 +66,7 @@ Config files have been pre-populated for the majority of variables.
 > #ensure the clean_manifest file was created
 > cat /path/to/output/dir/qc/manifest_check.txt 
 > ```
+NOTE: If there are no errors, and you have not selected a DE_method, the manifest file will be empty. If there are errors, you will see them listed. If you chose a DE_method, you will see a comparative summary to review.
 
 3. Complete a dry-run to troubleshoot any initial issues
 > ```
