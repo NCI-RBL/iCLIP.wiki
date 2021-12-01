@@ -147,6 +147,47 @@ There are two required, and one optional, manifests for this pipeline. The paths
    CLIP,CNTRL
    ```
 
+## General Workflow
+The following are the rule processes run, depending on the config selection:
+- rule check_manifest:
+- rule qc_barcode:
+- if demux_flag == "Y":
+  - rule demultiplex:
+  - rule rename_demux:
+- if demux_flag == "N":
+  - rule copy_nondemux:
+- rule remove_adaptors:
+- rule qc_fastq_pre:
+- rule qc_fastq_post:
+- rule qc_screen_validator:
+- rule determine_splits:
+- rule split_files:
+- rule novoalign:
+- rule create_bam_mm_unique:
+- rule merge_splits_unique_mm:
+- rule merge_mm_and_unique:
+- rule multiqc:
+- rule qc_alignment:
+- rule dedup:
+- if splice_aware== "Y":
+  - rule mapq_recalc:
+  - rule mapq_stats:
+- rule create_beds_safs:
+- rule feature_counts:
+- rule project_annotations:
+- rule peak_annotations:
+- rule annotation_report:
+- if DE_Method == "MANORM":
+  - rule MANORM_beds:
+  - rule MANORM_analysis:
+  - rule MANORM_post_processing:
+  - rule MANORM_RMD:
+- if DE_Method == "DIFFBIND": 
+  - rule DIFFBIND_beds:
+  - rule DIFFBIND_preprocess:
+  - rule DIFFBIND_analysis:
+  - rule DIFFBIND_report:
+
 ## Expected Outputs
 The following directories are created under the output_directory:
    - 01_preprocess: this directory includes intermediate files to be deleted upon pipeline completion
